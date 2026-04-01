@@ -39,6 +39,8 @@ Specifies the command that will be prefixed to all commands run.
 Default is `set -euo pipefail;`.
 
 Or use a CLI argument: `--prefix='set -e;'`
+> [!WARNING]
+> **Security Note:** Setting this via the `ZX_PREFIX` environment variable acts as a global command wrapper. In shared environments or CI/CD pipelines, untrusted control over `ZX_PREFIX` or `ZX_POSTFIX` creates a silent, global command injection surface across all `$` calls in your scripts.
 
 ## `$.postfix`
 
